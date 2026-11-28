@@ -35,6 +35,7 @@
 | [22-Serein-A2方案](22-Serein-A2方案.md) | 读答复后改为「全量 projection + 本地缓存」 |
 | [23-Serein上游研究](23-Serein上游研究.md) | 读上游源码：读接口零变化、字段清单、升级风险 |
 | [24-Serein-A2列表与缓存](24-Serein-A2列表与缓存.md) | 列表/搜索/详情 + 全量缓存落地 |
+| [25-Serein-A2-3语义召回](25-Serein-A2-3语义召回.md) | 「深入找找」语义召回落地 |
 | [qa-02-粼的答复](qa-02-粼的答复.md) | projection 结构、召回参数、gateway 已修 |
 | [lin-04-参考仓库与上游](lin-04-参考仓库与上游.md) | 三个参考仓库 + 落后 292 提交的警告 |
 | [qa-02-Serein-A2遗留问题](qa-02-Serein-A2遗留问题.md) | 还缺 projection 结构、参数、session_id 等 6 个回答 |
