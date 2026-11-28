@@ -5,6 +5,19 @@
 
 ---
 
+## ⚠️ 更新（读完上游源码后）：第 1、2、3 条已自答，不用回了
+
+我已 clone `Yinglianchun/Serein` 并对齐到 `main`（`fdab5a8`），关键发现：
+
+- `git diff c703689..main -- src/serein/api/scenes.py` 是**空的** → `buckets/light` 与 `memory-projection` 的结构没变；
+- projection 的 `scenes[]` 字段已从源码逐条抄出（见 `23-Serein上游研究.md` 第六节）；
+- `source_id` 就是文档 id，与 `light.id` 同一个值；
+- projection 不需要参数，`source_ids` 无效。
+
+**所以第 1、2、3 条作废，只剩第 4、5、6 条需要你回答**（`session_id`、gateway 归属、十六进制标题）。
+
+---
+
 ## 1. `memory-projection` 的响应结构（最要紧）
 
 `qa-01` 给了体积和耗时，但没给结构。我需要：
