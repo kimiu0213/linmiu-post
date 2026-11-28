@@ -91,7 +91,35 @@
 
 ---
 
-## 五、建议你重点复测的三条
+## 五、回归：schema 层级错误（已修，`2276b464`）
+
+改完第一版后实测报错：
+
+```
+for function 'ask_user': ... "required" ... is not of type array
+```
+
+**原因**：给「每题可选必答」新加的 `required`（boolean）被插进了 `selection_type` 的属性 schema 里。
+JSON Schema 规定：**属性 schema 里的 `required` 必须是字符串数组**，放 boolean 会被服务端判非法——所以是请求阶段就被拒了，App 没崩、也没进交互。
+
+**修复**：把 `required` 移到 question 的 `properties` 层级：
+
+```jsonc
+{
+  "type": "object",
+  "properties": {
+    "id": {...}, "question": {...}, "options": {...}, "selection_type": {...},
+    "required": { "type": "boolean", "description": "Whether an answer is required. Default true." }
+  },
+  "required": ["id", "question"]        // ← 这个 required 是数组，正确
+}
+```
+
+**教训**：`required` 在 JSON Schema 里有两副面孔（数组 / boolean 属性名），一旦层级放错，报错信息很晦涩（只说 "is not of type array"，不说是哪一层）。以后改 schema 我会先逐层对一遍。
+
+---
+
+## 六、建议你重点复测的三条
 
 1. **A1 回归**：让 AI 用重复 id 出题 → 应在**出题前**就失败，模型收到"id 重复"，而不是让你答完再丢；
 2. **B7 回归**：一题多选不选、另一题必答 → 提交按钮应禁用；把该题设为可选（`required=false`）后应放行并返回 `[]`；
